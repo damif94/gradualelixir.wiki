@@ -2,7 +2,7 @@
 
 ## Introduction
 
-This project was carried out in the context of my bachelor 's degree thesis at the Engineering Faculty of UDELAR (Universidad de la República, Uruguay). The main objective was to adapt the gradual typing discipline to the (Elixir programming language)[https://elixir-lang.org/], in a careful way so as to endow the designed type system with:
+This project was carried out in the context of my bachelor 's degree thesis at the Engineering Faculty of UDELAR (Universidad de la República, Uruguay). The main objective was to adapt the gradual typing discipline to the [Elixir programming language](https://elixir-lang.org/), in a careful way so as to endow the designed type system with:
 - **Type safety** that prevents typing errors to occur during type-checked programs
 - **The Static Gradual Guarantee**, that constitutes a crucial quality-assurance condition about the gradualization process
 
