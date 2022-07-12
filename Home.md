@@ -10,7 +10,7 @@ Moreover, a cast enrichement translation was defined for the type-checked progra
 
 Instead of setting the whole Elixir syntax as our aim, we decided to focus on a restricted portion of the language -which is still Turing-complete, though- for two different reasons:
 - In order to establish the desirable formal properties for our system, deeper research should be carried out to make our design still correct for some constructs that are available on the full syntax (multiple clauses for function definitions, for instance).
-- Even though a lot of the full syntax would follow mostly straightforward with the current design, the time that I could devote to this thesis are way to limited to cover them.
+- Even though a lot of the full syntax would follow mostly straightforward from the current design, the time that I could devote to this thesis are way to limited to cover them.
 
 
 ## Implementation
