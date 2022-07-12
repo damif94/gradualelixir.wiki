@@ -29,7 +29,7 @@ Moreover, as `any` is a first order citizen of the type syntax, the consistency 
 
 This last consideration is hopefully enough to see that adapting the rules to the gradual setting is not trivial. There is a plethora of design choices and extensions to the current one, that have also been studied in recent years motivated by languages with complex type systems and syntactic constructs.
 
-# Semantics of Gradually Typed Programs
+# Semantics of Gradual Typed Programs
 It is not difficult to see that, with no further adaptations, the gradually typed system we have introduced in the last section -that allows programs with combinations of statically and dynamically typed portions of the code- still carries undesirable properties. Let's take the following elixir code as example:
 
 ```elixir
@@ -77,3 +77,10 @@ With this modified semantics, we can show how:
 - Cast errors will evolve into type checking errors if the typing gets strict. 
 
 Although defining the adapted runtime semantics may seem straightforward, both the cast insertion and the cast semantics need to be carefully designed, even in the context of fairly simple scenarios that involve subtyping and function type, as is our case. For example, the left type on the cast is not needed if all the type constructors are covariant.
+
+# The Gradual Guarantee
+In [Siek et al., 2015](https://drops.dagstuhl.de/opus/volltexte/2015/5031/), the focus is put on making a survey of the major implementations of the gradual type systems on real programming languages. In that paper, that is titled "Refined Criteria for Gradual Typing", they propose a small set of well defined conditions that type systems should comply in order to be regarded as gradual. These are titled as _The Gradual Guarantee_, and can be formulated as follows.
+
+Let's assume a module `M` that type checks correctly and a subexpression `e` of that module `M`. Let `t` be the type assigned to `e`, and also let `M'` be the same as `M` but with relaxed type annotations (that is, `M'` may choose to replace some types by `any` in the `@specs`).
+
+1. If `e` is a subexpression for the module `M`, t 
