@@ -10,4 +10,4 @@ It would actually be misguided to classify a program as statically or dynamicall
 * Some dynamic-languages, like Elixir or Python, have community-driven static analysis tools that make use of type annotations, but as are not part of the complier, it could decide to throw these away before compiling the programs.
 
 # Gradual Typing and its Semantics
-The gradual typing discipline designed by Jeremy Siek and Walid Taha aims to come both static and dynamic typing together by introduce the dynamic type, `any`, that should reflect the values whose type was not statically guessed. Moreover, the dynamic type should be a first-order citizen of the type system, so `[any]` will be tought as the type of lists with items lacking type information.
+The gradual typing discipline designed by Jeremy Siek and Walid Taha aims to come both static and dynamic typing together by introduce the dynamic type, `any`, that should reflect the values whose type was not statically guessed. Moreover, the dynamic type should be a first-order citizen of the type system; for instance, `[any]` will be tought as the type of lists with items lacking type information.
