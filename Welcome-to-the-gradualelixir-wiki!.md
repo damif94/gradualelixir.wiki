@@ -1,6 +1,4 @@
-# Welcome to the gradualelixir wiki!
-
-## Introduction
+# Introduction
 
 This project was carried out in the context of my bachelor 's degree thesis at the Engineering Faculty of UDELAR (Universidad de la República, Uruguay). The main objective was to adapt the gradual typing discipline to the [Elixir programming language](https://elixir-lang.org/), in a careful way so as to endow the designed type system with:
 - **Type safety** that prevents typing errors to occur during type-checked programs
@@ -13,7 +11,7 @@ Instead of setting the whole Elixir syntax as our aim, we decided to focus on a 
 - Even though a lot of the full syntax would follow mostly straightforward from the current design, the time that I could devote to this thesis are way too limited to cover them.
 
 
-## Implementation
+# Implementation
 
 The implementation of the project can be considered as divided in these layers:
 - **The type checker** was implemented in python for personal convenience in a tight-schedule context.
