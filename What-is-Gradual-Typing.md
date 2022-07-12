@@ -9,5 +9,17 @@ It would actually be misguided to classify a program as statically or dynamicall
 * Some statically-typed languages use type checkers (like GHC for Haskell) that are powerful enough to provide type inference, so even if no annotations are written, the program may nevertheless be able to guess them.
 * Some dynamic-languages, like Elixir or Python, have community-driven static analysis tools that make use of type annotations, but as are not part of the complier, it could decide to throw these away before compiling the programs.
 
+However, this reasons will be ignored when introducing Gradual Typing for simplicity purposes.
+
 # Gradual Typing and its Semantics
 The gradual typing discipline designed by Jeremy Siek and Walid Taha aims to come both static and dynamic typing together by introduce the dynamic type, `any`, that should reflect the values whose type was not statically guessed. Moreover, the dynamic type should be a first-order citizen of the type system; for instance, `[any]` will be tought as the type of lists with items lacking type information and `{integer, any}` as the type of tuples with size two with `integer` values on the first component.
+
+We can at least peek how this design achieves the desired blend between static and dynamic programs:
+- Portions of the code with no dynamic type on its annotations should work seamlessly for the type checker
+- Portions of the code with the dynamic type in their annotations will make the type checker apply the rules without caring what's annotated with `any`
+- Portions of the code with no annotations can be regarded of type `any` for the type-checker.
+
+In order to grant the desired semantics to the extension of the type system with the dynamic type, work must be done in adapting the type checker to use the dynamic type as if it was _consistent_ with any other type. That way, from `any ~ t` and `e: any` we should be able to derive `e: t`, where `t` stands for _any_ type. But, as `any` is a fist order citizen of the type syntax, the consistency relation `~` should be extended by recursion to cover more complex scenarios. 
+
+This last consideration is hopefully enough to see that adapting the rules to the gradual setting is not trivial. There is a plethora of design choices and extensions to the current one, that have also been studied in the recent years motivated by languages with complex type systems and syntactic constructs.
+
