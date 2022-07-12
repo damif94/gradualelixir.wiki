@@ -22,4 +22,4 @@ The implementation of the project can be considered as divided in these layers:
 
 Even if it was possible to write the type checker and the cast enrichement as a single process, they were divided mainly beacuse it is easier for a reader to understand them in isolation, and the cast enrichement as a _consumer_ of the type checker process.
 
-I am conscious that the implementation is far from being ready to be used for real-world codebases, because it wasn't written with a focus on efficiency and we have no tests under load conditions or benchmarks available. My view is that it's value lies more on the methodology that it follows.
+I am conscious that the implementation is far from being ready to be used for real-world codebases, because it wasn't written with a focus on efficiency and we have no tests under load conditions or benchmarks available. My view is that it's value lies more on the methodology than anything else.
