@@ -11,7 +11,7 @@ It would actually be misguided to classify a program as statically or dynamicall
 
 However, this reasons will be ignored when introducing Gradual Typing for simplicity purposes.
 
-# Gradual Typing and its Semantics
+# Gradual Typing
 The gradual typing discipline designed by Jeremy Siek and Walid Taha aims to come both static and dynamic typing together by introduce the dynamic type, `any`, that should reflect the values whose type was not statically guessed. Moreover, the dynamic type should be a first-order citizen of the type system; for instance, `[any]` will be tought as the type of lists with items lacking type information and `{integer, any}` as the type of tuples with size two with `integer` values on the first component.
 
 We can at least peek how this design achieves the desired blend between static and dynamic programs:
@@ -23,3 +23,5 @@ In order to grant the desired semantics to the extension of the type system with
 
 This last consideration is hopefully enough to see that adapting the rules to the gradual setting is not trivial. There is a plethora of design choices and extensions to the current one, that have also been studied in the recent years motivated by languages with complex type systems and syntactic constructs.
 
+# Semantics of
+It is not difficult to see that, with no further adaptations, the gradually typed system we have introduced in the last section, that is able to allow programs with combinations of static and dynamic typing on
