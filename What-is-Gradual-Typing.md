@@ -5,4 +5,6 @@ Languages that are usually refered to as statically typed, like Java or Haskell,
 
 In contrast, dynamically-typed languages are the ones typically don't keep any track of the types of it's expressions, and just make type asessements during runtime, when executing expressions whose result that would make no sense (for example, applying an arithmetical operations where one of the arguments is a function). That way, the programmer is made responsible for the type-correctness of his programs.
 
-# It would be misguided to classify a program as statically or dynamically typed based o
+# It would be misguided to classify a program as sta
+***
+tically or dynamically typed based o
