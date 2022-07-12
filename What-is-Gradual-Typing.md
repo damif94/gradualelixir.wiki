@@ -24,4 +24,4 @@ In order to grant the desired semantics to the extension of the type system with
 This last consideration is hopefully enough to see that adapting the rules to the gradual setting is not trivial. There is a plethora of design choices and extensions to the current one, that have also been studied in the recent years motivated by languages with complex type systems and syntactic constructs.
 
 # Semantics of
-It is not difficult to see that, with no further adaptations, the gradually typed system we have introduced in the last section, that is able to allow programs with combinations of static and dynamic typing on
+It is not difficult to see that, with no further adaptations, the gradually typed system we have introduced in the last section, that is able to allow programs with combinations of statically and dynamically typed portions of the code, still carries undesirable properties. For example,
