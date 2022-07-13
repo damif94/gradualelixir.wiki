@@ -23,10 +23,11 @@ In order to grant the type checker with this behavior, work must be done in adap
 **From `any ~ t` and `e: any` we should be able to derive `e: t`, where `t` stands for
 _any_ type**.
 
-Moreover, as `any` is a first order citizen of the type syntax, the consistency relation `~` should be pushed by recursion on complex types. That way we can make `{integer, [any]} ~ {any, [boolean]}`, for instance.
+Moreover, as `any` is a first order citizen of the type syntax, the consistency relation `~` should be pushed by recursion on complex types. That way we can make `{integer, [any]} ~ {any, [boolean]}`, for instance. The consistency rule then gets reformulated:
 
+**From `s ~ t` and `e: s` we should be able to derive `e: t`**.
 
-We have introduced the basic idea. Gradual typing has grown into a bast research area, motivated by bringing gradual typing into languages that involve complex type systems and different syntactic constructs. [This index](https://github.com/samth/gradual-typing-bib/blob/master/README.md) contains all the papers published about the topic, to the date.
+We have introduced only the basic idea. Gradual typing has grown into a bast research area, motivated by bringing gradual typing into languages that involve complex type systems and different syntactic constructs. [This index](https://github.com/samth/gradual-typing-bib/blob/master/README.md) contains all the papers published about the topic, to the date.
 
 # Semantics of Gradual Typed Programs
 It is not difficult to see that, with no further adaptations, the gradually typed system we have introduced in the last section -that allows programs with combinations of statically and dynamically typed portions of the code- still carries undesirable properties. Let's take the following elixir code as example:
@@ -50,15 +51,15 @@ defmodule Demo do
 end
 ```
 
-Even if `plus1` is a statically typed function, when running `Demo.main()` we will have an `ArithmeticError` exception be thrown on its body. That way, we have statically typed code with (at least partially) dynamic behavior that can't be prevented by the gradual type checker. Even worse, if we made the `plus1` body more complex, we could have other non-expected type exceptions happen deeper in the execution call stack.
+Even if `plus1` is a statically typed function, when running `Demo.main()` we will have an `ArithmeticError` exception be thrown on its body. That way, we have statically typed code with dynamic behavior that can't be prevented by the gradual type checker. Even worse, if we made the `plus1` body more complex, we could have other non-expected type exceptions happen deeper in the execution call stack.
 
-We illustrated how the statically typed part of the blend is being polluted because the runtime ignores the types when applying the consistency rule to the `plus1` call argument. Despite examples like this, many type checking-like static analysis tools, like python's mypy, don't mess with the runtime.
+ Even if `plus` is statically typed, the pollution stems from the fact that it is being called with a dynamically typed argument, so the runtime postpones type evaluation until the `+` execution. Type checking-like static analysis tools for interpreted languages like python or php have to cope with this as they have no access to the runtime system.
 
-[Siek J, Taha W, 2007](https://link.springer.com/chapter/10.1007/978-3-540-73589-2_2) shows how it's possible, by also adapting the runtime semantics of gradually typed languages, to give a new semantics that takes advantage of the type annotations to prevent _some_ of the type errors.
+[Siek J, Taha W, 2007](https://link.springer.com/chapter/10.1007/978-3-540-73589-2_2) shows how it's possible, by also adapting the semantics of a gradually typed language, to make it take advantage of the type annotations to prevent _some_ of the type errors that happen in runtime.
 
 The adapted semantics, referred to as the _cast calculus_ on their context, is defined in two steps:
-1. Every time the consistency rule is applied by the type checker, a cast should be added into the guessed type. In the simplest case, we would have `e` being rewritten into `(e | any ~> t)`.
-2. Run the cast-enriched version of the program, and every time a cast appears assert that the expression is valid for the target type. If the assertion fails, raise a `CastError`.
+1. The translation stage: Every time the consistency rule is applied by the type checker, a cast should be added into the guessed type. In the simplest case, we would have `e` being rewritten into `(e | any ~> t)`.
+2. The running stage: Run the cast-enriched version of the program, and every time a cast appears assert that the expression is valid for the target type. If the assertion fails, raise a `CastError`.
 
 That way, for our example `main` would be first rewritten into
 ```elixir
@@ -78,8 +79,23 @@ With this modified semantics, we can show how:
 Although defining the adapted runtime semantics may seem straightforward, both the cast insertion and the cast semantics need to be carefully designed, even in the context of fairly simple scenarios that involve subtyping and function type, as is our case. For example, the left type on the cast is not needed if all the type constructors are covariant.
 
 # The Gradual Guarantee
-In [Siek et al., 2015](https://drops.dagstuhl.de/opus/volltexte/2015/5031/), the focus is put on making a survey of the major implementations of the gradual type systems on real programming languages. In that paper, that is titled "Refined Criteria for Gradual Typing", they propose a small set of well defined conditions that type systems should comply in order to be regarded as gradual. These are titled as _The Gradual Guarantee_, and can be formulated as follows.
+In [Refined Criteria for Gradual Typing](https://drops.dagstuhl.de/opus/volltexte/2015/5031/), Siek et al. briefly survey the major implementations of the gradual type systems on real programming languages to the date and propose a small set of formal conditions that type systems should comply in order to be regarded as gradual. The conditions get named as _The Gradual Guarantee_, as -they argue- they represent a key feature of a well-designed gradual type system.
 
-Let's assume a module `M` that type checks correctly and a subexpression `e` of that module `M`. Let `t` be the type assigned to `e`, and also let `M'` be the same as `M` but with relaxed type annotations (that is, `M'` may choose to replace some types by `any` in the `@specs`).
+In order to state them for our context, let's start with some assumptions:
+- Let `M` be a type-checked elixir module and `e` a subexpression `e` of `M`. 
+- Let `t` be the type assigned to `e` by the type-checking process
+- Let `M'` be the same as `M` but with lighter type annotations (that is, `M'` may choose to replace some types by `any` in its `@specs`). We will write this as `M' <<< M`, and say that `M` is _more precise_ than `M'`.
 
-1. If `e` is a subexpression for the module `M`, t 
+Now we state the conditions:
+1. Static Gradual Guarantee: `M'` is also successfully type-checked, and `e` is granted a type `t'` which is less precise that `t`. We write `t' <<< t`. 
+2. Dynamic Gradual Guarantee (1): If `e` evaluates to `v` (or diverges) when executed in `M`, also does when executed in `M'`.
+3. Dynamic Gradual Guarantee (2): If `e` evaluates to `v` (or diverges) when executed in `M'`, then there are two posibilities:
+   1. `e` also evaluates to `v` (or diverges)
+   2. `e` throws a cast error
+
+
+It is not difficult to see why these properties are desirable:
+* We said earlier that as we lighten the annotations on our code, we expect the gradual type-checker to ignore more portions of the code on its analysis. The Static Gradual Guarantee implies that, in fact, we still get the type-checker happy by doing this and that we get lighter types in that process.
+* The Dynamic Gradual Guarantee ensures that just lightening annotations won't affect the runtime behavior. Just occasionally, we will bypass cast errors that were caused by extra casts on the original version.
+
+[comment]: <> (TODO: illustrate this last point with an example)
