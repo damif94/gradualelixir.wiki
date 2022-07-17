@@ -84,10 +84,10 @@ In [Refined Criteria for Gradual Typing](https://drops.dagstuhl.de/opus/volltext
 In order to state them for our context, let's start with some assumptions:
 - Let `M` be a type-checked elixir module and `e` a subexpression `e` of `M`. 
 - Let `t` be the type assigned to `e` by the type-checking process
-- Let `M'` be the same as `M` but with lighter type annotations (that is, `M'` may choose to replace some types by `any` in its `@specs`). We will write this as `M' <<< M`, and say that `M` is _more precise_ than `M'`.
+- Let `M'` be the same as `M` but with lighter type annotations (that is, `M'` may choose to replace some types by `any` in its `@specs`). We will write this as `M <<< M'`, and say that `M'` is _less precise_ than `M`.
 
 Now we state the conditions:
-1. Static Gradual Guarantee: `M'` is also successfully type-checked, and `e` is granted a type `t'` which is less precise that `t`. We write `t' <<< t`. 
+1. Static Gradual Guarantee: `M'` is also successfully type-checked, and `e` is granted a type `t'` which is less precise that `t`. We write `t <<< t'`. 
 2. Dynamic Gradual Guarantee (1): If `e` evaluates to `v` (or diverges) when executed in `M`, also does when executed in `M'`.
 3. Dynamic Gradual Guarantee (2): If `e` evaluates to `v` (or diverges) when executed in `M'`, then there are two posibilities:
    1. `e` also evaluates to `v` (or diverges) when executed in `M`.
