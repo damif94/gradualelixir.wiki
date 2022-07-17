@@ -12,7 +12,7 @@ It would actually be misguided to classify a program as statically or dynamicall
 However, these reasons will be ignored when introducing Gradual Typing for simplicity purposes.
 
 # Gradual Typing
-The gradual typing discipline designed by Jeremy Siek and Walid Taha aims to bring both static and dynamic typing together by introducing the dynamic type, `any`, that should be used when no type guess is desired from the type checker. Moreover, they make the dynamic type a first-order citizen of the type syntax, so it can be used in combination with any available type constructor; for instance, `[any]` will be the type of lists with no static type information about its items and `{integer, any}` the type of size-two tuples with `integer` values on the first component.
+The gradual typing discipline designed by Siek and Taha aims to bring both static and dynamic typing together by introducing the dynamic type, `any`, that should be used when no type guess is desired from the type checker. Moreover, they make the dynamic type a first-order citizen of the type syntax, so it can be used in combination with any available type constructor; for instance, `[any]` will be the type of lists with no static type information about its items and `{integer, any}` the type of size-two tuples with `integer` values on the first component.
 
 We can have a sense of how this design achieves the desired blend between static and dynamic programs:
 - Portions of the code with no dynamic type on its annotations should work as if they were static
