@@ -94,7 +94,7 @@ Now we state the conditions:
    2. `e` throws a cast error when executed in `M`.
 
 
-It is not difficult to see why these properties are desirable:
+Let's try to understand why these properties are desirable:
 * We said earlier that as we lighten the annotations on our code, we expect the gradual type-checker to ignore more portions of the code on its analysis. The Static Gradual Guarantee implies that, in fact, we still get the type-checker happy by doing this and that we get lighter types in that process.
 * The Dynamic Gradual Guarantee ensures that just lightening annotations won't affect the runtime behavior. Just occasionally, we will bypass cast errors that were caused by extra casts on the original version.
 
