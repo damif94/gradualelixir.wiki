@@ -90,8 +90,8 @@ Now we state the conditions:
 1. Static Gradual Guarantee: `M'` is also successfully type-checked, and `e` is granted a type `t'` which is less precise that `t`. We write `t' <<< t`. 
 2. Dynamic Gradual Guarantee (1): If `e` evaluates to `v` (or diverges) when executed in `M`, also does when executed in `M'`.
 3. Dynamic Gradual Guarantee (2): If `e` evaluates to `v` (or diverges) when executed in `M'`, then there are two posibilities:
-   1. `e` also evaluates to `v` (or diverges)
-   2. `e` throws a cast error
+   1. `e` also evaluates to `v` (or diverges) when executed in `M`.
+   2. `e` throws a cast error when executed in `M`.
 
 
 It is not difficult to see why these properties are desirable:
