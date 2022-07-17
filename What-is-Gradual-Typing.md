@@ -76,7 +76,7 @@ With this modified semantics, we can show how:
 - New cast errors may appear, but they are milder than type errors since they take advantage of type annotations to be thrown as early as possible
 - Cast errors will evolve into type checking errors if the typing gets strict. 
 
-Although defining the adapted runtime semantics may seem straightforward, both the cast insertion and the cast semantics need to be carefully designed, even in the context of fairly simple scenarios that involve subtyping and function type, as is our case. For example, the left type on the cast is not needed at all if all the type constructors are covariant.
+Although defining the adapted runtime semantics may seem straightforward, both the cast insertion and the cast semantics need to be carefully designed, even in the context of fairly simple scenarios that involve subtyping and function type, as is our case. For example, the left type on the cast is not needed at all when all the type constructors are covariant.
 
 # The Gradual Guarantee
 In [Refined Criteria for Gradual Typing](https://drops.dagstuhl.de/opus/volltexte/2015/5031/), Siek et al. briefly survey the major implementations of the gradual type systems on real programming languages to the date and propose a small set of formal conditions that type systems should comply in order to be regarded as gradual. The conditions get named as _The Gradual Guarantee_, as -they argue- they represent a key feature of a well-designed gradual type system.
