@@ -1,9 +1,12 @@
 Gradual Typing, as explained in the article [What is Gradual Typing](https://wphomes.soic.indiana.edu/jsiek/what-is-gradual-typing/) written by one of its creators, Jeremy Siek, is a typing discipline that allows type annotations to be omitted on any portions of the codebase. In that same article (you should definitely read it before continuing!), it is argued that this possibility could have beneficial effects on the developing process as well the maintainability of the codebases it's applied on. My personal view is that, just as architectural patterns are not always recommended to be followed strictly, similar recommendations may apply to typing disciplines.
 
 # Static vs Dynamic
-Statically typed languages are usually considered as the ones on which every expression's types are known before the programs are actually run. The type checking process happens most of the time within a compiling process, and grants every expression with a type that it can safely guess by following a predefined set of rules that make the program correct modulo some well-defined subset of runtime errors (for instance, Java doesn't prevent `NullPointerException` to be thrown).
+Statically typed languages are usually deemed as the ones on which every expression's types are known by the compiler before the programs are actually run. 
+The type-checking process makes early guesses of the expressions types by following a predefined set of rules designed to avoid
+type-related errors to occur in runtime. This last property is often denoted as _type-safety_.
 
-In contrast, dynamically-typed languages typically don't keep any track of the types of its expressions, and just make type assessments during runtime, thus preventing execution results that would make no sense (for example, applying arithmetical operations where one of the arguments is a function value). That way, the programmer is made responsible for the whole type-correctness of what he writes.
+In contrast, dynamically-typed languages typically don't have support to type tracking, so type errors are usually thrown in runtime in order to prevent executing operations that would make no sense (for example, applying arithmetical operations where one of the arguments is a functional value). 
+That way, the programmer has an extra load of responsibility when it comes to ensuring his programs are correctly designed.
 
 It would actually be misguided to classify a program as statically or dynamically typed based on it having type annotations, because of two reasons:
 * Some statically-typed languages use type checkers (like GHC for Haskell) that are powerful enough to provide type inference, so even if no annotations are added, the program may nevertheless be able to guess them all.
@@ -95,7 +98,7 @@ Now we state the conditions:
 
 
 Let's try to understand why these properties are desirable:
-* We said earlier that as we lighten the annotations on our code, we expect the gradual type-checker to ignore more portions of the code on its analysis. The Static Gradual Guarantee implies that, in fact, we still get the type-checker happy by doing this and that we get lighter types in that process.
+* We said earlier that as we lighten the annotations on our code, we expect the gradual type-checker to ignore more portions of the code on its analysis. The Static Gradual Guarantee says that, in fact, we still get the type-checker happy by doing this and that we guess lighter types in that process.
 * The Dynamic Gradual Guarantee ensures that just lightening annotations won't affect the runtime behavior. Just occasionally, we will bypass cast errors that were caused by extra casts on the original version.
 
 [comment]: <> (TODO: illustrate this last point with an example)

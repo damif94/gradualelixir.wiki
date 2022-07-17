@@ -18,6 +18,6 @@ The implementation of the project can be considered as divided in these main com
 - **The cast enrichment** translation was written in python as it constitutes a plugin for the type checker.
 - **The cast semantics** was implemented indirectly by defining a macro on the elixir language.
 
-Even if it was possible to write the type checker and the cast enrichment as a single process, they were build separately because we think it will easier for a reader to understand them in isolation; the type checker as the _core_ process and the cast enrichment as a _consumer_ of the the first one.
+Even if it was possible to write the type checker and the cast enrichment as a single process, they were build separately because we think it will easier for a reader to understand them in isolation; the type checker as the _core_ process and the cast enrichment as a _consumer_ of the former.
 
 I am conscious that the implementation is far from being ready to be used for real-world codebases, because it wasn't built with a focus on efficiency. My view is that its value lies more on the methodology than anything else.
